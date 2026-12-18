@@ -1,0 +1,447 @@
+SQL> 
+SQL> -- Delete tables in case they already exist (child tables first)
+SQL> DROP TABLE FoodOrder PURGE;
+
+Table dropped.
+
+SQL> DROP TABLE MenuItem PURGE;
+
+Table dropped.
+
+SQL> DROP TABLE Restaurant PURGE;
+
+Table dropped.
+
+SQL> DROP TABLE Cuisine PURGE;
+
+Table dropped.
+
+SQL> DROP TABLE Customer PURGE;
+
+Table dropped.
+
+SQL> 
+SQL> -- Task 1: Create tables with appropriate data types, PKs, FKs, and CHECK constraints
+SQL> CREATE TABLE Customer (
+  2      customerId   VARCHAR2(10)  NOT NULL,
+  3      name         VARCHAR2(100) NOT NULL,
+  4      emailAddress VARCHAR2(150) NOT NULL UNIQUE,
+  5      CONSTRAINT pk_customer PRIMARY KEY (customerId)
+  6  );
+
+Table created.
+
+SQL> 
+SQL> CREATE TABLE Cuisine (
+  2      cuisineCode  VARCHAR2(10)  NOT NULL,
+  3      title        VARCHAR2(50)  NOT NULL UNIQUE,
+  4      CONSTRAINT pk_cuisine PRIMARY KEY (cuisineCode)
+  5  );
+
+Table created.
+
+SQL> 
+SQL> CREATE TABLE Restaurant (
+  2      restaurantId VARCHAR2(10)  NOT NULL,
+  3      name         VARCHAR2(100) NOT NULL,
+  4      cuisineCode  VARCHAR2(10)  NOT NULL,
+  5      CONSTRAINT pk_restaurant PRIMARY KEY (restaurantId),
+  6      CONSTRAINT fk_restaurant_cuisine
+  7          FOREIGN KEY (cuisineCode) REFERENCES Cuisine(cuisineCode)
+  8  );
+
+Table created.
+
+SQL> 
+SQL> CREATE TABLE MenuItem (
+  2      itemId       VARCHAR2(10)  NOT NULL,
+  3      itemName     VARCHAR2(100) NOT NULL,
+  4      restaurantId VARCHAR2(10)  NOT NULL,
+  5      price        NUMBER(8, 2)  NOT NULL CHECK (price > 0),
+  6      CONSTRAINT pk_menuitem PRIMARY KEY (itemId),
+  7      CONSTRAINT fk_menuitem_restaurant
+  8          FOREIGN KEY (restaurantId) REFERENCES Restaurant(restaurantId)
+  9          ON DELETE CASCADE
+ 10  );
+
+Table created.
+
+SQL> 
+SQL> CREATE TABLE FoodOrder (
+  2      orderId      VARCHAR2(10)  NOT NULL,
+  3      customerId   VARCHAR2(10)  NOT NULL,
+  4      itemId       VARCHAR2(10)  NOT NULL,
+  5      orderDate    DATE          NOT NULL,
+  6      quantity     INTEGER       NOT NULL CHECK (quantity > 0),
+  7      CONSTRAINT pk_foodorder PRIMARY KEY (orderId),
+  8      CONSTRAINT fk_foodorder_customer
+  9          FOREIGN KEY (customerId) REFERENCES Customer(customerId),
+ 10      CONSTRAINT fk_foodorder_menuitem
+ 11          FOREIGN KEY (itemId) REFERENCES MenuItem(itemId)
+ 12  );
+
+Table created.
+
+SQL> 
+SQL> -- Check the structure of all tables
+SQL> DESC Customer;
+ Name                                                     Null?    Type
+ -------------------------------------------------------- -------- --------------------------------------
+ CUSTOMERID                                               NOT NULL VARCHAR2(10)
+ NAME                                                     NOT NULL VARCHAR2(100)
+ EMAILADDRESS                                             NOT NULL VARCHAR2(150)
+
+SQL> DESC Cuisine;
+ Name                                                     Null?    Type
+ -------------------------------------------------------- -------- --------------------------------------
+ CUISINECODE                                              NOT NULL VARCHAR2(10)
+ TITLE                                                    NOT NULL VARCHAR2(50)
+
+SQL> DESC Restaurant;
+ Name                                                     Null?    Type
+ -------------------------------------------------------- -------- --------------------------------------
+ RESTAURANTID                                             NOT NULL VARCHAR2(10)
+ NAME                                                     NOT NULL VARCHAR2(100)
+ CUISINECODE                                              NOT NULL VARCHAR2(10)
+
+SQL> DESC MenuItem;
+ Name                                                     Null?    Type
+ -------------------------------------------------------- -------- --------------------------------------
+ ITEMID                                                   NOT NULL VARCHAR2(10)
+ ITEMNAME                                                 NOT NULL VARCHAR2(100)
+ RESTAURANTID                                             NOT NULL VARCHAR2(10)
+ PRICE                                                    NOT NULL NUMBER(8,2)
+
+SQL> DESC FoodOrder;
+ Name                                                     Null?    Type
+ -------------------------------------------------------- -------- --------------------------------------
+ ORDERID                                                  NOT NULL VARCHAR2(10)
+ CUSTOMERID                                               NOT NULL VARCHAR2(10)
+ ITEMID                                                   NOT NULL VARCHAR2(10)
+ ORDERDATE                                                NOT NULL DATE
+ QUANTITY                                                 NOT NULL NUMBER(38)
+
+SQL> 
+SQL> -- Insert data into tables (parent tables first)
+SQL> INSERT INTO Customer VALUES ('cust01', 'Sharma, R',   'rsharma@gmail.com');
+
+1 row created.
+
+SQL> INSERT INTO Customer VALUES ('cust02', 'Gurung, P',   'pgurung@outlook.com');
+
+1 row created.
+
+SQL> INSERT INTO Customer VALUES ('cust03', 'Thapa, N',    'nthapa@yahoo.com');
+
+1 row created.
+
+SQL> INSERT INTO Customer VALUES ('cust04', 'Rai, S',      'srai@gmail.com');
+
+1 row created.
+
+SQL> INSERT INTO Customer VALUES ('cust05', 'Karki, B',    'bkarki@hotmail.com');
+
+1 row created.
+
+SQL> INSERT INTO Customer VALUES ('cust06', 'Shrestha, M', 'mshrestha@icloud.com');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Cuisine VALUES ('CU10', 'Italian');
+
+1 row created.
+
+SQL> INSERT INTO Cuisine VALUES ('CU11', 'Indian');
+
+1 row created.
+
+SQL> INSERT INTO Cuisine VALUES ('CU12', 'Japanese');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO Restaurant VALUES ('R001', 'Bella Roma',   'CU10');
+
+1 row created.
+
+SQL> INSERT INTO Restaurant VALUES ('R002', 'Spice Route',  'CU11');
+
+1 row created.
+
+SQL> INSERT INTO Restaurant VALUES ('R003', 'Sakura House', 'CU12');
+
+1 row created.
+
+SQL> INSERT INTO Restaurant VALUES ('R004', 'Pasta Corner', 'CU10');
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO MenuItem VALUES ('M001', 'Margherita Pizza',    'R001', 12.50);
+
+1 row created.
+
+SQL> INSERT INTO MenuItem VALUES ('M002', 'Chicken Alfredo',     'R001', 15.00);
+
+1 row created.
+
+SQL> INSERT INTO MenuItem VALUES ('M003', 'Butter Chicken',      'R002', 14.00);
+
+1 row created.
+
+SQL> INSERT INTO MenuItem VALUES ('M004', 'Paneer Tikka',        'R002', 11.50);
+
+1 row created.
+
+SQL> INSERT INTO MenuItem VALUES ('M005', 'Salmon Sushi Set',    'R003', 18.00);
+
+1 row created.
+
+SQL> INSERT INTO MenuItem VALUES ('M006', 'Chicken Ramen',       'R003', 13.50);
+
+1 row created.
+
+SQL> INSERT INTO MenuItem VALUES ('M007', 'Spaghetti Carbonara', 'R004', 14.50);
+
+1 row created.
+
+SQL> 
+SQL> INSERT INTO FoodOrder VALUES ('O1001', 'cust01', 'M001', TO_DATE('03-Jan-2024','DD-Mon-YYYY'), 2);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1002', 'cust02', 'M003', TO_DATE('05-Jan-2024','DD-Mon-YYYY'), 2);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1003', 'cust01', 'M005', TO_DATE('10-Feb-2024','DD-Mon-YYYY'), 1);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1004', 'cust03', 'M002', TO_DATE('12-Feb-2024','DD-Mon-YYYY'), 1);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1005', 'cust04', 'M007', TO_DATE('15-Mar-2024','DD-Mon-YYYY'), 2);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1006', 'cust02', 'M004', TO_DATE('18-Mar-2024','DD-Mon-YYYY'), 3);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1007', 'cust05', 'M006', TO_DATE('20-Apr-2024','DD-Mon-YYYY'), 1);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1008', 'cust01', 'M007', TO_DATE('22-Apr-2024','DD-Mon-YYYY'), 1);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1009', 'cust02', 'M001', TO_DATE('02-May-2024','DD-Mon-YYYY'), 2);
+
+1 row created.
+
+SQL> INSERT INTO FoodOrder VALUES ('O1010', 'cust06', 'M005', TO_DATE('10-May-2024','DD-Mon-YYYY'), 1);
+
+1 row created.
+
+SQL> 
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> COLUMN customerId FORMAT A10
+SQL> COLUMN name FORMAT A16
+SQL> COLUMN emailAddress FORMAT A24
+SQL> COLUMN cuisineCode FORMAT A11
+SQL> COLUMN title FORMAT A12
+SQL> COLUMN restaurantId FORMAT A12
+SQL> COLUMN itemId FORMAT A8
+SQL> COLUMN itemName FORMAT A22
+SQL> COLUMN price FORMAT 990.00
+SQL> COLUMN orderId FORMAT A8
+SQL> COLUMN cuisine_title FORMAT A16
+SQL> COLUMN total_revenue FORMAT 9,990.00
+SQL> COLUMN customer_name FORMAT A18
+SQL> 
+SQL> -- Check the content of all tables
+SQL> SELECT * FROM Customer;
+
+CUSTOMERID NAME             EMAILADDRESS
+---------- ---------------- ------------------------
+cust01     Sharma, R        rsharma@gmail.com
+cust02     Gurung, P        pgurung@outlook.com
+cust03     Thapa, N         nthapa@yahoo.com
+cust04     Rai, S           srai@gmail.com
+cust05     Karki, B         bkarki@hotmail.com
+cust06     Shrestha, M      mshrestha@icloud.com
+
+6 rows selected.
+
+SQL> SELECT * FROM Cuisine;
+
+CUISINECODE TITLE
+----------- ------------
+CU10        Italian
+CU11        Indian
+CU12        Japanese
+
+3 rows selected.
+
+SQL> SELECT * FROM Restaurant;
+
+RESTAURANTID NAME             CUISINECODE
+------------ ---------------- -----------
+R001         Bella Roma       CU10
+R002         Spice Route      CU11
+R003         Sakura House     CU12
+R004         Pasta Corner     CU10
+
+4 rows selected.
+
+SQL> SELECT * FROM MenuItem;
+
+ITEMID   ITEMNAME               RESTAURANTID   PRICE
+-------- ---------------------- ------------ -------
+M001     Margherita Pizza       R001           12.50
+M002     Chicken Alfredo        R001           15.00
+M003     Butter Chicken         R002           14.00
+M004     Paneer Tikka           R002           11.50
+M005     Salmon Sushi Set       R003           18.00
+M006     Chicken Ramen          R003           13.50
+M007     Spaghetti Carbonara    R004           14.50
+
+7 rows selected.
+
+SQL> SELECT * FROM FoodOrder;
+
+ORDERID  CUSTOMERID ITEMID   ORDERDATE   QUANTITY
+-------- ---------- -------- --------- ----------
+O1001    cust01     M001     03-JAN-24          2
+O1002    cust02     M003     05-JAN-24          2
+O1003    cust01     M005     10-FEB-24          1
+O1004    cust03     M002     12-FEB-24          1
+O1005    cust04     M007     15-MAR-24          2
+O1006    cust02     M004     18-MAR-24          3
+O1007    cust05     M006     20-APR-24          1
+O1008    cust01     M007     22-APR-24          1
+O1009    cust02     M001     02-MAY-24          2
+O1010    cust06     M005     10-MAY-24          1
+
+10 rows selected.
+
+SQL> 
+SQL> -- Query 1: Menu items ordered by price descending
+SQL> SELECT itemId, itemName, price
+  2  FROM MenuItem
+  3  ORDER BY price DESC;
+
+ITEMID   ITEMNAME                 PRICE
+-------- ---------------------- -------
+M005     Salmon Sushi Set         18.00
+M002     Chicken Alfredo          15.00
+M007     Spaghetti Carbonara      14.50
+M003     Butter Chicken           14.00
+M006     Chicken Ramen            13.50
+M001     Margherita Pizza         12.50
+M004     Paneer Tikka             11.50
+
+7 rows selected.
+
+SQL> 
+SQL> -- Query 2: Distinct customers who ordered from 'Italian' cuisine
+SQL> SELECT COUNT(DISTINCT fo.customerId) AS distinct_italian_customers
+  2  FROM FoodOrder fo
+  3  JOIN MenuItem mi  ON fo.itemId = mi.itemId
+  4  JOIN Restaurant r ON mi.restaurantId = r.restaurantId
+  5  JOIN Cuisine c    ON r.cuisineCode = c.cuisineCode
+  6  WHERE c.title = 'Italian';
+
+DISTINCT_ITALIAN_CUSTOMERS
+--------------------------
+                         4
+
+1 row selected.
+
+SQL> 
+SQL> -- Query 3: Total revenue (price * quantity) per cuisine title
+SQL> SELECT c.title AS cuisine_title,
+  2         SUM(mi.price * fo.quantity) AS total_revenue
+  3  FROM FoodOrder fo
+  4  JOIN MenuItem mi  ON fo.itemId = mi.itemId
+  5  JOIN Restaurant r ON mi.restaurantId = r.restaurantId
+  6  JOIN Cuisine c    ON r.cuisineCode = c.cuisineCode
+  7  GROUP BY c.title
+  8  ORDER BY total_revenue DESC;
+
+CUISINE_TITLE    TOTAL_REVENUE
+---------------- -------------
+Italian                 108.50
+Indian                   62.50
+Japanese                 49.50
+
+3 rows selected.
+
+SQL> 
+SQL> -- Query 4: Customers who ordered from more than one different restaurant
+SQL> SELECT cu.name AS customer_name
+  2  FROM Customer cu
+  3  JOIN FoodOrder fo ON cu.customerId = fo.customerId
+  4  JOIN MenuItem mi  ON fo.itemId = mi.itemId
+  5  GROUP BY cu.customerId, cu.name
+  6  HAVING COUNT(DISTINCT mi.restaurantId) > 1
+  7  ORDER BY cu.name;
+
+CUSTOMER_NAME
+------------------
+Gurung, P
+Sharma, R
+
+2 rows selected.
+
+SQL> 
+SQL> -- Query 5: Item name(s) generating the highest total revenue overall
+SQL> SELECT mi.itemName,
+  2         SUM(mi.price * fo.quantity) AS total_revenue
+  3  FROM FoodOrder fo
+  4  JOIN MenuItem mi ON fo.itemId = mi.itemId
+  5  GROUP BY mi.itemId, mi.itemName
+  6  HAVING SUM(mi.price * fo.quantity) = (
+  7      SELECT MAX(item_rev)
+  8      FROM (
+  9          SELECT SUM(m2.price * f2.quantity) AS item_rev
+ 10          FROM FoodOrder f2
+ 11          JOIN MenuItem m2 ON f2.itemId = m2.itemId
+ 12          GROUP BY m2.itemId
+ 13      ) derived_revenues
+ 14  );
+
+ITEMNAME               TOTAL_REVENUE
+---------------------- -------------
+Margherita Pizza               50.00
+
+1 row selected.
+
+SQL> 
+SQL> -- Query 6: Cuisine titles where total quantity ordered exceeds 3 units
+SQL> SELECT c.title AS cuisine_title
+  2  FROM FoodOrder fo
+  3  JOIN MenuItem mi  ON fo.itemId = mi.itemId
+  4  JOIN Restaurant r ON mi.restaurantId = r.restaurantId
+  5  JOIN Cuisine c    ON r.cuisineCode = c.cuisineCode
+  6  GROUP BY c.cuisineCode, c.title
+  7  HAVING SUM(fo.quantity) > 3
+  8  ORDER BY SUM(fo.quantity) DESC;
+
+CUISINE_TITLE
+----------------
+Italian
+Indian
+
+2 rows selected.
+
+SQL> 
+SQL> SPOOL OFF;

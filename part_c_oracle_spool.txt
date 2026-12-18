@@ -1,0 +1,105 @@
+SQL> 
+SQL> DROP TABLE SubstationConsumption PURGE;
+
+Table dropped.
+
+SQL> 
+SQL> CREATE TABLE SubstationConsumption (
+  2      ReadingNo      INTEGER      NOT NULL,
+  3      SubstationNo   INTEGER      NOT NULL,
+  4      UnitsConsumed  NUMBER(10,2) NOT NULL,
+  5      Households     INTEGER      NOT NULL,
+  6      Revenue        NUMBER(10,2) NOT NULL,
+  7      QtrId          INTEGER      NOT NULL CHECK (QtrId BETWEEN 1 AND 4),
+  8      MonthId        INTEGER      NOT NULL CHECK (MonthId BETWEEN 1 AND 12),
+  9      YearId         INTEGER      NOT NULL,
+ 10      CONSTRAINT pk_substation_consumption PRIMARY KEY (ReadingNo, SubstationNo)
+ 11  );
+
+Table created.
+
+SQL> 
+SQL> DESC SubstationConsumption;
+ Name                                                     Null?    Type
+ -------------------------------------------------------- -------- --------------------------------------
+ READINGNO                                                NOT NULL NUMBER(38)
+ SUBSTATIONNO                                             NOT NULL NUMBER(38)
+ UNITSCONSUMED                                            NOT NULL NUMBER(10,2)
+ HOUSEHOLDS                                               NOT NULL NUMBER(38)
+ REVENUE                                                  NOT NULL NUMBER(10,2)
+ QTRID                                                    NOT NULL NUMBER(38)
+ MONTHID                                                  NOT NULL NUMBER(38)
+ YEARID                                                   NOT NULL NUMBER(38)
+
+SQL> 
+SQL> INSERT INTO SubstationConsumption VALUES (40201,  5, 3240.5, 210, 486.10, 1,  1, 2025);
+
+1 row created.
+
+SQL> INSERT INTO SubstationConsumption VALUES (40202,  9, 2985.2, 195, 447.78, 1,  1, 2025);
+
+1 row created.
+
+SQL> INSERT INTO SubstationConsumption VALUES (40217,  5, 3110.0, 208, 466.50, 1,  1, 2025);
+
+1 row created.
+
+SQL> INSERT INTO SubstationConsumption VALUES (40233,  9, 4025.8, 240, 603.87, 2,  4, 2025);
+
+1 row created.
+
+SQL> INSERT INTO SubstationConsumption VALUES (40233, 14, 2870.4, 180, 430.56, 2,  4, 2025);
+
+1 row created.
+
+SQL> INSERT INTO SubstationConsumption VALUES (40259,  3, 3560.9, 225, 534.14, 3,  7, 2025);
+
+1 row created.
+
+SQL> INSERT INTO SubstationConsumption VALUES (40271, 14, 3890.1, 250, 583.52, 4, 10, 2025);
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> SELECT * FROM SubstationConsumption;
+
+ READINGNO SUBSTATIONNO UNITSCONSUMED HOUSEHOLDS    REVENUE      QTRID    MONTHID     YEARID
+---------- ------------ ------------- ---------- ---------- ---------- ---------- ----------
+     40201            5        3240.5        210      486.1          1          1       2025
+     40202            9        2985.2        195     447.78          1          1       2025
+     40217            5          3110        208      466.5          1          1       2025
+     40233            9        4025.8        240     603.87          2          4       2025
+     40233           14        2870.4        180     430.56          2          4       2025
+     40259            3        3560.9        225     534.14          3          7       2025
+     40271           14        3890.1        250     583.52          4         10       2025
+
+7 rows selected.
+
+SQL> 
+SQL> COLUMN TotalUnitsConsumed FORMAT 99,990.00
+SQL> 
+SQL> SELECT SubstationNo,
+  2         YearId,
+  3         MonthId,
+  4         SUM(UnitsConsumed) AS TotalUnitsConsumed
+  5  FROM SubstationConsumption
+  6  GROUP BY SubstationNo, YearId, MonthId
+  7  ORDER BY SubstationNo ASC, YearId ASC, MonthId ASC;
+
+SUBSTATIONNO     YEARID    MONTHID TOTALUNITSCONSUMED
+------------ ---------- ---------- ------------------
+           3       2025          7           3,560.90
+           5       2025          1           6,350.50
+           9       2025          1           2,985.20
+           9       2025          4           4,025.80
+          14       2025          4           2,870.40
+          14       2025         10           3,890.10
+
+6 rows selected.
+
+SQL> 
+SQL> SPOOL OFF;

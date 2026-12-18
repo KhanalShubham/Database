@@ -1,0 +1,32 @@
+# Exclude non-source binaries, local caches, other module reference docs, and compiled report exports
+.~lock.*
+Introduction.docx
+oracle_instantclient_19c/
+*.db
+*.pdf
+*.docx
+*.odt
+*.html
+*.lst
+Untitled Diagram.drawio(1).png
+report_assets/
+oracle_outputs/
+oracle_screenshots/
+oracle_scripts/
+real_screenshots/
+sqldev_screenshots/
+compass_screenshots/
+capture_all_real_screenshots.sh
+install_*.sh
+prepare_*.py
+render_oracle_screenshots.py
+run_oracle_*.sh
+build_report.py
+build_native_docx.py
+generate_cover_and_infographics.py
+generate_annotated_evidence.py
+generate_table_images.py
+part_b_spool_output.txt
+part_c_spool_output.txt
+*.svg
+STW7086CEM Data Management Systems*.pdf

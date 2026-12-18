@@ -1,0 +1,454 @@
+<mxfile host="app.diagrams.net" modified="2026-12-16T09:15:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="airport-chen-erd-corrected" name="Regional Airport Network Chen ERD">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1380" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Regional Airport Network Operations System: Complete Chen Notation ER Diagram&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot; color=&quot;#475569&quot;&gt;Strong &amp;amp; Weak Entities, Identifying Relationships, Composite, Derived &amp;amp; Single-Valued ENUM Attributes&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="16" width="2150" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Complete Chen Notation Legend&lt;/b&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Single Rectangle:&lt;/b&gt; Strong Entity&lt;br&gt;• &lt;b&gt;Double Rectangle:&lt;/b&gt; Weak Entity (MAINTENANCE_RECORD, BAGGAGE)&lt;br&gt;• &lt;b&gt;Single Diamond:&lt;/b&gt; Regular Relationship&lt;br&gt;• &lt;b&gt;Double Diamond:&lt;/b&gt; Identifying Relationship&lt;br&gt;• &lt;b&gt;Solid Underline Oval:&lt;/b&gt; Primary Key&lt;br&gt;• &lt;b&gt;Dashed Underline Oval:&lt;/b&gt; Partial Key&lt;br&gt;• &lt;b&gt;Single Oval (ENUM):&lt;/b&gt; Single-Valued ENUM (NOT multivalued)&lt;br&gt;• &lt;b&gt;Dashed Oval:&lt;/b&gt; Derived Attribute&lt;br&gt;• &lt;b&gt;Thick Line (3.5px):&lt;/b&gt; Mandatory / Total Participation&lt;br&gt;• &lt;b&gt;Thin Line (1.5px):&lt;/b&gt; Optional / Partial Participation&lt;br&gt;&lt;br&gt;&lt;b&gt;ENUM Domains:&lt;/b&gt;&lt;br&gt;role_designation: ground crew, check-in agent, ATC&lt;br&gt;current_status: boarding, closed, available&lt;br&gt;travel_class: economy, business, first&lt;br&gt;baggage.status: checked-in, in-transit, delivered, lost" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;fontSize=11;align=left;verticalAlign=top;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="95" width="315" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="e_AIRPORT" value="AIRPORT" style="whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="470" y="196" width="140" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_TERMINAL" value="TERMINAL" style="whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="887" y="196" width="145" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_GATE" value="GATE" style="whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1312" y="196" width="135" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_AIRLINE" value="AIRLINE" style="whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1810" y="196" width="140" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_STAFF" value="STAFF" style="whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#1e3a8a;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="892" y="496" width="135" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_FLIGHT" value="FLIGHT" style="whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="556" width="140" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_AIRCRAFT" value="AIRCRAFT" style="whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#14532d;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1807" y="556" width="145" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_SERVICE" value="SERVICE" style="whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#d97706;fontColor=#78350f;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="312" y="916" width="135" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_PASSENGER" value="PASSENGER" style="whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#d97706;fontColor=#78350f;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="805" y="916" width="150" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_BOOKING" value="BOOKING" style="whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#d97706;fontColor=#78350f;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1307" y="916" width="145" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e_MAINTENANCE_RECORD" value="MAINTENANCE_RECORD" style="shape=ext;double=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1782" y="914" width="195" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e_BAGGAGE" value="BAGGAGE" style="shape=ext;double=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#7f1d1d;fontStyle=1;fontSize=13;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1307" y="1214" width="145" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="r_CONTAINS" value="CONTAINS" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="692" y="189" width="115" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="re_CONTAINS_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_AIRPORT" target="r_CONTAINS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_CONTAINS_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_CONTAINS" target="e_TERMINAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_HAS_GATE" value="HAS" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1122" y="192" width="95" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="re_HAS_GATE_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_TERMINAL" target="r_HAS_GATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_HAS_GATE_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_HAS_GATE" target="e_GATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_ASSIGNED_TO" value="ASSIGNED TO" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="897" y="338" width="125" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="re_ASSIGNED_TO_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_TERMINAL" target="r_ASSIGNED_TO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_ASSIGNED_TO_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_ASSIGNED_TO" target="e_STAFF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_SERVICES" value="SERVICES" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1325" y="370" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="re_SERVICES_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_GATE" target="r_SERVICES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_SERVICES_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_SERVICES" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_OWNS" value="OWNS" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1830" y="372" width="100" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="re_OWNS_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_AIRLINE" target="r_OWNS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_OWNS_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_OWNS" target="e_AIRCRAFT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_OPERATES" value="OPERATES" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1584" y="370" width="112" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="re_OPERATES_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_AIRLINE" target="r_OPERATES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_OPERATES_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_OPERATES" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_USED_FOR" value="USED FOR" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1584" y="550" width="112" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="re_USED_FOR_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_AIRCRAFT" target="r_USED_FOR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_USED_FOR_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_USED_FOR" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_UNDERGOES" value="UNDERGOES" style="shape=rhombus;double=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1817" y="727" width="125" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="re_UNDERGOES_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_AIRCRAFT" target="r_UNDERGOES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_UNDERGOES_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_UNDERGOES" target="e_MAINTENANCE_RECORD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_HAS_BOOK" value="HAS" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1332" y="732" width="95" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="re_HAS_BOOK_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_FLIGHT" target="r_HAS_BOOK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_HAS_BOOK_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_HAS_BOOK" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_MAKES" value="MAKES" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1077" y="911" width="105" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="re_MAKES_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_PASSENGER" target="r_MAKES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_MAKES_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_MAKES" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_PURCHASES" value="PURCHASES" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="570" y="909" width="120" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="re_PURCHASES_1" value="M" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_PASSENGER" target="r_PURCHASES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_PURCHASES_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_PURCHASES" target="e_SERVICE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r_INCLUDES" value="INCLUDES" style="shape=rhombus;double=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;fontColor=#713f12;fontStyle=1;fontSize=11;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="1058" width="115" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="re_INCLUDES_1" value="1" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=1.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="e_BOOKING" target="r_INCLUDES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re_INCLUDES_2" value="N" style="endArrow=none;html=1;strokeColor=#0f172a;strokeWidth=3.5;fontStyle=1;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="r_INCLUDES" target="e_BAGGAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ap_id" value="&lt;b&gt;&lt;u&gt;airport_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="357" y="95" width="116" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ap_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ap_id" target="e_AIRPORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ap_name" value="name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="456" y="82" width="88" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ap_name" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ap_name" target="e_AIRPORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ap_city" value="city" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="543" y="82" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ap_city" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ap_city" target="e_AIRPORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ap_iata" value="iata_code" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="614" y="95" width="112" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ap_iata" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ap_iata" target="e_AIRPORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ap_tot" value="total_terminals" style="ellipse;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="327" y="155" width="136" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ap_tot" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ap_tot" target="e_AIRPORT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_tm_id" value="&lt;b&gt;&lt;u&gt;terminal_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="92" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_tm_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_tm_id" target="e_TERMINAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_tm_name" value="terminal_name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="892" y="80" width="136" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_tm_name" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_tm_name" target="e_TERMINAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_tm_cap" value="passenger_capacity" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1013" y="95" width="164" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_tm_cap" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_tm_cap" target="e_TERMINAL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_gt_id" value="&lt;b&gt;&lt;u&gt;gate_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="92" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_gt_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_gt_id" target="e_GATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_gt_num" value="gate_number" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1318" y="80" width="124" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_gt_num" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_gt_num" target="e_GATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_gt_stat" value="&lt;b&gt;current_status (ENUM)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1433" y="94" width="184" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_gt_stat" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_gt_stat" target="e_GATE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_al_id" value="&lt;b&gt;&lt;u&gt;airline_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1709" y="92" width="112" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_al_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_al_id" target="e_AIRLINE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_al_name" value="name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1834" y="82" width="92" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_al_name" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_al_name" target="e_AIRLINE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_al_ctry" value="country_of_registration" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1927" y="94" width="196" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_al_ctry" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_al_ctry" target="e_AIRLINE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_st_id" value="&lt;b&gt;&lt;u&gt;staff_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="748" y="435" width="104" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_st_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_st_id" target="e_STAFF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_st_name" value="name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="734" y="502" width="92" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_st_name" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_st_name" target="e_STAFF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_st_fn" value="first_name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="601" y="472" width="108" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_st_fn" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_st_fn" target="at_a_st_name">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_st_ln" value="last_name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="601" y="532" width="108" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_st_ln" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_st_ln" target="at_a_st_name">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_st_role" value="&lt;b&gt;role_designation (ENUM)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="689" y="574" width="192" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_st_role" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_st_role" target="e_STAFF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_fl_id" value="&lt;b&gt;&lt;u&gt;flight_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1153" y="480" width="104" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_fl_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_fl_id" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_fl_num" value="flight_number" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1119" y="530" width="132" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_fl_num" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_fl_num" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_fl_dep" value="scheduled_departure_time" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="582" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_fl_dep" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_fl_dep" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_fl_arr" value="scheduled_arrival_time" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1083" y="632" width="184" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_fl_arr" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_fl_arr" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_fl_dur" value="flight_duration" style="ellipse;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1157" y="680" width="136" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_fl_dur" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_fl_dur" target="e_FLIGHT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ac_id" value="&lt;b&gt;&lt;u&gt;aircraft_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2007" y="495" width="116" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ac_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ac_id" target="e_AIRCRAFT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ac_mod" value="model" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2022" y="561" width="96" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ac_mod" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ac_mod" target="e_AIRCRAFT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ac_cap" value="seating_capacity" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1999" y="625" width="152" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ac_cap" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ac_cap" target="e_AIRCRAFT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_mr_id" value="&lt;b&gt;record_id&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2029" y="835" width="112" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_mr_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_mr_id" target="e_MAINTENANCE_RECORD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_mr_dt" value="date_performed" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2027" y="890" width="136" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_mr_dt" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_mr_dt" target="e_MAINTENANCE_RECORD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_mr_desc" value="description_of_work" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2009" y="948" width="172" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_mr_desc" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_mr_desc" target="e_MAINTENANCE_RECORD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_mr_eng" value="inspecting_engineer" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="2001" y="1005" width="168" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_mr_eng" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_mr_eng" target="e_MAINTENANCE_RECORD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_sv_id" value="&lt;b&gt;&lt;u&gt;service_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="159" y="855" width="112" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_sv_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_sv_id" target="e_SERVICE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_sv_desc" value="description" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="150" y="920" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_sv_desc" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_sv_desc" target="e_SERVICE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_sv_fee" value="fee" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="173" y="987" width="84" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_sv_fee" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_sv_fee" target="e_SERVICE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_pu_dt" value="purchase_date" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="562" y="1025" width="136" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_pu_dt" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_pu_dt" target="r_PURCHASES">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ps_id" value="&lt;b&gt;&lt;u&gt;passenger_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="701" y="805" width="128" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ps_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ps_id" target="e_PASSENGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ps_name" value="name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="834" y="807" width="92" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ps_name" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ps_name" target="e_PASSENGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ps_fn" value="first_name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="773" y="737" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ps_fn" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ps_fn" target="at_a_ps_name">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ps_ln" value="last_name" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="883" y="737" width="104" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ps_ln" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ps_ln" target="at_a_ps_name">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ps_pp" value="passport_number (UQ)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="929" y="805" width="172" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ps_pp" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ps_pp" target="e_PASSENGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_ps_tot" value="total_bookings" style="ellipse;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="814" y="1025" width="132" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_ps_tot" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_ps_tot" target="e_PASSENGER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bk_id" value="&lt;b&gt;&lt;u&gt;booking_id&lt;/u&gt;&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1502" y="840" width="116" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bk_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bk_id" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bk_seat" value="seat_number" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1518" y="892" width="124" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bk_seat" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bk_seat" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bk_cls" value="&lt;b&gt;travel_class (ENUM)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1504" y="944" width="172" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bk_cls" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bk_cls" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bk_fare" value="fare" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1521" y="998" width="88" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bk_fare" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bk_fare" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bk_bcnt" value="baggage_count" style="ellipse;whiteSpace=wrap;html=1;dashed=1;fillColor=#ffffff;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1494" y="1048" width="132" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bk_bcnt" value="" style="endArrow=none;html=1;dashed=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bk_bcnt" target="e_BOOKING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bg_id" value="&lt;b&gt;baggage_id&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1182" y="1305" width="116" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bg_id" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bg_id" target="e_BAGGAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bg_wt" value="weight" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1332" y="1313" width="96" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bg_wt" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bg_wt" target="e_BAGGAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="at_a_bg_st" value="&lt;b&gt;status (ENUM)&lt;/b&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1458" y="1305" width="144" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ae_a_bg_st" value="" style="endArrow=none;html=1;strokeColor=#64748b;strokeWidth=1.2;" edge="1" parent="1" source="at_a_bg_st" target="e_BAGGAGE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
